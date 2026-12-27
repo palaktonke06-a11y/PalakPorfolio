@@ -30,6 +30,26 @@
     ["Flight Price Prediction","Machine Learning","Machine-learning project to analyze and predict flight ticket prices.","Python • EDA • Feature Engineering • ML","Flight-Price-Prediction",""],
     ["Black Friday Sales Analysis","Data Analytics","Customer demographics and purchase behavior analysis.","Python • EDA • Feature Engineering","Black-Friday-Sales-Analysis",""]
   ].map((p,i)=>({id:"fallback-"+i,title:p[0],category:p[1],description:p[2],tech_stack:p[3].split(" • "),github_url:"https://github.com/palaktonke06-a11y/"+p[4],demo_url:p[5],featured:i<6,published:true,sort_order:i}));
+
+  // Known project previews: keep cards illustrated even if the public database is temporarily unavailable.
+  const projectImages = {
+    "Yatrikart Real-Time Retail Operations Analytics":"https://fiixgvfdopkxaetropni.supabase.co/storage/v1/object/public/portfolio-assets/1798371345758-Screenshot-2026-06-14-131748.png",
+    "AI Marketing Campaign Intelligence Platform":"https://raw.githubusercontent.com/palaktonke06-a11y/AI-Marketing-Campaign-Intelligence-Platform/main/images/dashboard.png",
+    "Enterprise AI Performance & ROI Intelligence":"https://raw.githubusercontent.com/palaktonke06-a11y/Enterprise-AI-Performance-ROI-Governance-Intelligence-Platform/main/home%20page.png",
+    "Netflix Movie Recommendation System":"https://raw.githubusercontent.com/palaktonke06-a11y/Netflix-Movie-Recommendation-System/main/Screenshot%202026-06-18%20223045.png",
+    "Google Play Store Analytics Dashboard":"https://raw.githubusercontent.com/palaktonke06-a11y/Google-Play-Store-Dashboard/main/App_market_overview.png",
+    "Sales Power BI Dashboard":"https://raw.githubusercontent.com/palaktonke06-a11y/Sales-Power-bi-Dashboard/main/Screenshot%202026-06-14%20130114.png",
+    "Sales & Profit Dashboard":"https://raw.githubusercontent.com/palaktonke06-a11y/Sale-Dashboard/main/Screenshot%202026-06-14%20131622.png",
+    "RBI ATM Card Dashboard":"https://raw.githubusercontent.com/palaktonke06-a11y/RBI-ATM-Card-Dashboard/main/Screenshot%202026-06-14%20131414.png",
+    "Flipkart Sales & Product Dashboard":"https://raw.githubusercontent.com/palaktonke06-a11y/Flipkart-Dashboard/main/Screenshot%202026-06-14%20130312.png",
+    "Healthcare Operational Analytics Dashboard":"https://raw.githubusercontent.com/palaktonke06-a11y/Healthcare-Dashboard/main/Screenshot%202026-06-14%20130520.png",
+    "HR Analytics Dashboard":"https://raw.githubusercontent.com/palaktonke06-a11y/HR-Analytics-Dashboard/main/Screenshot%202026-06-14%20130735.png",
+    "IPL Matches Dashboard":"https://raw.githubusercontent.com/palaktonke06-a11y/IPL-Matches-Dashboard/main/Screenshot%202026-06-14%20131153.png",
+    "Zomato Restaurant Dashboard":"https://raw.githubusercontent.com/palaktonke06-a11y/Zomato-Resturent-Dashboard/main/Screenshot%202026-06-14%20131957.png",
+    "Disney+ Content Visualization":"https://raw.githubusercontent.com/palaktonke06-a11y/Disney-Plus-dataset-Visualisation/main/movies_vs_tvshows_on_disneyplus.png",
+    "Netflix Data Visualization":"https://raw.githubusercontent.com/palaktonke06-a11y/Netflix-data-visualization/main/movies_vs_tvshows.png",
+    "Credit Card Fraud Detection Dashboard":"https://raw.githubusercontent.com/palaktonke06-a11y/Credit-Card-Fraud-Detection-dashboard/main/Screenshot%202026-06-14%20125931.png"
+  };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   function render() {
     if (!box) return;
@@ -39,7 +59,10 @@
       const title = esc(p.title), category = esc(p.category || "Project");
       const tech = Array.isArray(p.tech_stack) ? p.tech_stack.join(" · ") : (p.tech_stack || "");
       const mark = (p.category || "P").toString().slice(0,1).toUpperCase();
-      const image = p.image_url ? '<img src="'+esc(p.image_url)+'" alt="" loading="lazy">' : '<span>'+esc(mark)+'</span>';
+      const imageUrl = p.image_url || projectImages[p.title] || "";
+      const image = imageUrl
+        ? '<img src="'+esc(imageUrl)+'" alt="'+title+' preview" loading="lazy" onerror="this.remove();this.parentElement.classList.add(\'image-unavailable\')">'
+        : '<span class="project-placeholder" aria-label="Project preview unavailable">Preview unavailable</span>';
       return '<article class="project-card"><div class="project-visual">'+image+'</div><div class="project-content"><span class="project-category">'+category+'</span><h3>'+title+'</h3><p>'+esc(p.description)+'</p><div class="project-tech">'+esc(tech)+'</div><div class="project-actions">'+(p.github_url?'<a href="'+esc(p.github_url)+'" target="_blank" rel="noopener noreferrer">GitHub ↗</a>':'')+(p.demo_url?'<a href="'+esc(p.demo_url)+'" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>':'')+'</div></div></article>';
     }).join("");
   }
@@ -52,11 +75,12 @@
   nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
   document.getElementById("year").textContent = new Date().getFullYear();
   async function load() {
-    allProjects = fallback;
+    allProjects = fallback.map(p => ({...p, image_url: projectImages[p.title] || null}));
     if (client) {
       try {
         const {data,error} = await client.from("portfolio_projects").select("*").eq("published",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
-        if (!error && data?.length) allProjects = data;
+        if (!error && data?.length) allProjects = data.map(p => ({...p, image_url: p.image_url || projectImages[p.title] || null}));
+        else if (error) console.warn("Could not load Supabase projects; using local project list:", error.message);
         const {data:settings} = await client.from("portfolio_settings").select("*").eq("id",1).maybeSingle();
         if (settings) {
           const name = document.getElementById("hero-name"); if(name && settings.full_name) name.textContent = settings.full_name;
