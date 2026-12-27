@@ -4,3 +4,8 @@
 @media(max-width:760px){.admin-shell{margin-top:30px}.admin-grid{grid-template-columns:1fr}.admin-section{padding:16px}.admin-welcome{align-items:flex-start}.admin-welcome h1{font-size:24px}.settings-grid{grid-template-columns:1fr}.settings-grid .wide-field{grid-column:auto}.admin-project{align-items:flex-start;flex-direction:column}.admin-project-actions{justify-content:flex-start}}
 
 .project-visual img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.project-visual:has(img):before,.project-visual:has(img):after{display:none}
+
+/* Project preview image states */
+.project-visual.image-unavailable{background:linear-gradient(135deg,#eaf2ff,#f1f8ff)}
+.project-visual.image-unavailable:before,.project-visual.image-unavailable:after{display:block}
+.project-placeholder{position:relative;z-index:1;padding:8px 12px;border:1px solid #d7e5fb;border-radius:8px;background:#fff;color:#64748b;font-size:10px;font-weight:700}
