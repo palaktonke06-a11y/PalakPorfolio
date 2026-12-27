@@ -1,6 +1,6 @@
 (() => {
   const SUPABASE_URL = "https://fiixgvfdopkxaetropni.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_Q70SBtIqOQqfbNYR_Iy6XQ_R6oe04yR";
+  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZpaXhndmZkb3BreGFldHJvcG5pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzNjMxNjYsImV4cCI6MjExMzkzOTE2Nn0.eoFVCmMUgOyLq0_25qsgvUJSQm4nV4lUuX7n2AvQges";
   const client = window.supabase?.createClient(SUPABASE_URL, SUPABASE_KEY);
   const box = document.getElementById("project-box");
   let allProjects = [];
