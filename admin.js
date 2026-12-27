@@ -1,6 +1,6 @@
 (() => {
   const URL="https://fiixgvfdopkxaetropni.supabase.co";
-  const KEY="sb_publishable_Q70SBtIqQOqfbNYR_Iy6XQ_R6oe04yR";
+  const KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZpaXhndmZkb3BreGFldHJvcG5pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzNjMxNjYsImV4cCI6MjExMzkzOTE2Nn0.eoFVCmMUgOyLq0_25qsgvUJSQm4nV4lUuX7n2AvQges";
   const ADMIN="palaktonke06@gmail.com";
   const db=window.supabase.createClient(URL,KEY);
   const $=id=>document.getElementById(id);
