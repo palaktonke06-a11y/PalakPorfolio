@@ -1,6 +1,6 @@
 (() => {
   const URL="https://fiixgvfdopkxaetropni.supabase.co";
-  const KEY="sb_publishable_Q70SBtIqOQqfbNYR_Iy6XQ_R6oe04yR";
+  const KEY="sb_publishable_Q70SBtIqQOqfbNYR_Iy6XQ_R6oe04yR";
   const ADMIN="palaktonke06@gmail.com";
   const db=window.supabase.createClient(URL,KEY);
   const $=id=>document.getElementById(id);
