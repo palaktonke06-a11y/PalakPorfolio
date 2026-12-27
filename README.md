@@ -1,51 +1,56 @@
-# 🚀 Palak Tonke | Data Analytics & AI Portfolio
+# Palak Tonke | Data Analyst & Data Scientist Portfolio
 
-Welcome to my portfolio showcasing projects in **Data Analytics, Data Science, Machine Learning, and Business Intelligence**.
+A responsive portfolio website for **Palak Tonke**, built with HTML, CSS, JavaScript and Supabase. The site includes project categories, live demos, resume links, contact information and a private admin workspace.
 
-## 🌐 Live Portfolio
+## Portfolio features
 
-**[Visit my portfolio](https://plk-portfolio06.netlify.app/)**
+- Cloud-white, blue-accented responsive design
+- About, education, skills, projects and contact sections
+- Separate filters for **All Projects**, **Live Projects** and **Dashboards**
+- Supabase-powered project and website settings content
+- Private admin login at /admin.html
+- Add, edit, publish, hide and delete projects
+- Upload project images to Supabase Storage
+- Edit About text, contact links, resume URL, availability and stats
 
-Explore my dashboards, machine-learning applications, AI projects, skills, and contact information.
+## Tech stack
 
-## 👩‍💻 About
+- HTML5, CSS3, JavaScript
+- Supabase Auth, Postgres, Row Level Security and Storage
+- Vercel deployment
 
-I am **Palak Tonke**, a B.Tech Computer Science student specializing in Data Science. I am interested in Data Analytics, Machine Learning, Data Visualization, and Business Intelligence.
+## Supabase setup
 
-## 🛠️ Skills
+The portfolio database is connected to the Supabase project palak-portfolio-db.
 
-### Programming
-- Python
-- SQL
+- Tables: portfolio_projects, portfolio_settings
+- Storage bucket: portfolio-assets
+- RLS restricts project and settings writes to the authorized admin email palaktonke06@gmail.com.
+- Public visitors can read published projects and public website settings.
+- The browser uses only the Supabase publishable/anon key. Never add a Supabase service-role or secret key to client-side files.
 
-### Data Science
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Exploratory Data Analysis (EDA)
-- Feature Engineering
+The database schema and initial portfolio content have already been created for this project.
 
-### Data Analytics
-- Microsoft Excel
-- Power BI
-- KPI Reporting
-- Data Visualization
+## First-time admin account setup
 
-## ✨ Portfolio Features
-- Responsive personal portfolio
-- Featured projects and dashboards
-- GitHub repository links and available live demos
-- Skills and resume section
-- Contact information
+1. Open the Supabase project dashboard.
+2. Go to **Authentication → Users → Add user**.
+3. Create the user with the authorized email palaktonke06@gmail.com and a new strong password that only you know.
+4. Go to **Authentication → Settings** and disable public sign-ups. The admin page intentionally has no sign-up form.
+5. Open the deployed site's /admin.html route and sign in with that account.
+6. Use **Projects** to add, edit, publish, hide or delete entries. Use **Website details** to update your public About and contact details.
 
-## 🚀 Deployment
+If the admin user already exists, do not create a duplicate. Use the password reset flow in Supabase if needed.
 
-Hosted on **Netlify**: https://plk-portfolio06.netlify.app/
+## Local preview
 
-## 📬 Contact
+This is a static website. You can preview it with VS Code Live Server or any static file server. The Supabase client configuration is in script.js and admin.js; only public project URL and publishable key are present there.
 
-- **Email:** palaktonke06@gmail.com
-- **GitHub:** https://github.com/palaktonke06-a11y
-- **Portfolio:** https://plk-portfolio06.netlify.app/
-- **Repository:** https://github.com/palaktonke06-a11y/PalakPorfolio
+## Repository
+
+[GitHub repository](https://github.com/palaktonke06-a11y/PalakPorfolio)
+
+## Contact
+
+- Email: palaktonke06@gmail.com
+- GitHub: [palaktonke06-a11y](https://github.com/palaktonke06-a11y)
