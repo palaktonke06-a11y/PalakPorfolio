@@ -59,6 +59,12 @@
         if (!error && data?.length) allProjects = data;
         const {data:settings} = await client.from("portfolio_settings").select("*").eq("id",1).maybeSingle();
         if (settings) {
+          const name = document.getElementById("hero-name"); if(name && settings.full_name) name.textContent = settings.full_name;
+          const role = document.getElementById("hero-role"); if(role && settings.role) role.textContent = settings.role;
+          const availability = document.getElementById("availability-text"); if(availability && settings.availability) availability.textContent = settings.availability;
+          const phoneLink = document.getElementById("phone-link"), phoneText = document.getElementById("contact-phone");
+          if(phoneLink && settings.phone) { phoneLink.href = "tel:" + settings.phone.replace(/[^+0-9]/g,""); phoneLink.hidden = false; }
+          if(phoneText && settings.phone) phoneText.textContent = settings.phone;
           const about = document.getElementById("about-text"); if(about) about.textContent=settings.about || about.textContent;
           const email = document.getElementById("contact-email"); if(email) email.textContent=settings.email;
           const emailLink = document.getElementById("email-link"); if(emailLink) emailLink.href="mailto:"+settings.email;
