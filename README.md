@@ -1,6 +1,6 @@
 # Palak Tonke | Data Analyst & Data Scientist Portfolio
 
-A responsive portfolio website for **Palak Tonke**, built with HTML, CSS, JavaScript and Supabase. The site includes project categories, live demos, resume links, contact information and a private admin workspace.
+A responsive portfolio website for **Palak Tonke**, built with HTML, CSS, JavaScript and Supabase. The site includes project categories, live demos, resume links, contact information and a private admin workspace.\n\n**Live website:** https://palak-tonke-portfolio.vercel.app/  \n**Admin login:** https://palak-tonke-portfolio.vercel.app/admin.html
 
 ## Portfolio features
 
